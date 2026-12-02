@@ -33,22 +33,15 @@ No real names: this repository is public. -->
 
 ## How we work
 
-<!-- How your team uses Git. For example:
-- one branch per issue, named after it: `12-add-glossary`
-- every pull request needs one approval from another team member
-- the author merges after the approval
-- every pull request adds a line to CHANGELOG.md
--->
+We organize all work as issues grouped under three epics (`Project Setup`, `Core App Features`, and `Documentation`) on our GitHub project board (`team-13 board`) with `Todo`, `In Progress`, and `Done` columns. Every change is developed on a dedicated branch and submitted as a pull request that explains what changed, why, and how to check it, and closes its linked issue (`Closes #n`). Before merging into the protected `main` branch, a teammate reviews the pull request with inline line comments and approves it.
 
 ## Sources
 
-<!-- One entry per source, added on the day you use it:
-- 2026-11-05: <title or link>, used for <what>
--->
+- `2026-11-04`: Course repository template (`mudt-cm104-2026-winter/team-13`), used as the base Flask web application and project structure.
+- `2026-11-10`: Official Python and Flask documentation (`flask.palletsprojects.com`), used to verify template rendering and alphabetical list sorting.
 
 ## Use of AI
 
-<!-- One entry per use, added on the day you use it:
-- 2026-11-05: <tool>, used for <what>, checked by <how you checked the result>
-"none" is a valid entry.
--->
+- `2026-11-12` | `SanketRohilla` | Google Gemini | Used for Git command syntax help and drafting issue/PR descriptions | Checked all commands locally in the terminal and verified diffs and GitHub links before committing.
+- `2026-11-16` | `SanketRohilla` | Google Gemini | Used to check Assessment 1 checklist items and GitHub board setup | Verified every issue, epic, and board column manually on github.com.
+- `2026-12-02` | `SanketRohilla` | Google Gemini | Used to draft the remaining `README.md` sections for Assessment 1 feedback (#24) | Reviewed the `git diff` locally and verified all headings and entries against the assignment checklist.

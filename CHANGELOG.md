@@ -10,6 +10,8 @@ Example:
 
 ## Unreleased
 
+- Complete How we work, Sources, and Use of AI sections in README.md (#9)
+
 - Update role for Judecrux in README team table (#21)
 - Start from the repository template
 - Customize app topic to student reading list
