@@ -45,3 +45,4 @@ We organize all work as issues grouped under three epics (`Project Setup`, `Core
 - `2026-11-12` | `SanketRohilla` | Google Gemini | Used for Git command syntax help and drafting issue/PR descriptions | Checked all commands locally in the terminal and verified diffs and GitHub links before committing.
 - `2026-11-16` | `SanketRohilla` | Google Gemini | Used to check Assessment 1 checklist items and GitHub board setup | Verified every issue, epic, and board column manually on github.com.
 - `2026-12-02` | `SanketRohilla` | Google Gemini | Used to draft the remaining `README.md` sections for Assessment 1 feedback (#24) | Reviewed the `git diff` locally and verified all headings and entries against the assignment checklist.
+- 2020-12-09   |  danielzeeba    | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
