@@ -5,8 +5,33 @@ Reading List
 ## What this is
 Reading List is an app for our teamm to keep shared list of books we plan on reading together.
 You can add a book with an author, remove one or clear the whole lists and all books are displayed on the app
+
 ## How to run it
 
+### With Docker
+
+With Docker running, start the published Reading List image:
+
+```bash
+docker run -d --name things -p 8080:8000 norman705/team-13:v1
+```
+
+Open http://localhost:8080 in your browser. You can add a book by entering its title and author.
+
+When you are finished, stop and remove the container:
+
+```bash 
+docker stop things 
+docker rm things
+```
+
+To build the image yourself, run this from the repository folder:
+
+```bash
+docker build -t things:dev .
+```
+
+### Without Docker
 You need Python 3.10 or newer.
 
 ```bash
@@ -45,4 +70,4 @@ We organize all work as issues grouped under three epics (`Project Setup`, `Core
 - `2026-11-12` | `SanketRohilla` | Google Gemini | Used for Git command syntax help and drafting issue/PR descriptions | Checked all commands locally in the terminal and verified diffs and GitHub links before committing.
 - `2026-11-16` | `SanketRohilla` | Google Gemini | Used to check Assessment 1 checklist items and GitHub board setup | Verified every issue, epic, and board column manually on github.com.
 - `2026-12-02` | `SanketRohilla` | Google Gemini | Used to draft the remaining `README.md` sections for Assessment 1 feedback (#24) | Reviewed the `git diff` locally and verified all headings and entries against the assignment checklist.
-- 2020-12-09   |  danielzeeba    | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
+- `2026-12-09` |  `danielzeeba`  | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
