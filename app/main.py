@@ -25,9 +25,10 @@ templates = Jinja2Templates(directory=HERE / "templates")
 
 @app.get("/")
 def show_list(request: Request):
-    """The start page: the form and all entries."""
+    """Show the reading list in alphabetical order by title."""
+    books = sorted(storage.all_entries(), key=lambda book: book["title"].lower())
     return templates.TemplateResponse(
-        request, "index.html", {"entries": storage.all_entries()}
+        request, "index.html", {"entries": books}
     )
 
 
@@ -48,6 +49,7 @@ def delete(entry_id: int):
 
 @app.post("/clear")
 def clear():
-    """Remove all book entries."""
-    storage.clear_entries()
+    """Remove all book entries from the reading list."""
+    for book in storage.all_entries():
+        storage.delete_entry(book["id"])
     return RedirectResponse("/", status_code=303)
