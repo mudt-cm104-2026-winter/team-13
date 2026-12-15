@@ -8,6 +8,15 @@ You can add a book with an author, remove one or clear the whole lists and all b
 
 ## How to run it
 
+### With Docker Compose
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+Then open http://localhost:8080.
+
 ### With Docker
 
 With Docker running, start the published Reading List image:
@@ -20,8 +29,8 @@ Open http://localhost:8080 in your browser. You can add a book by entering its t
 
 When you are finished, stop and remove the container:
 
-```bash 
-docker stop things 
+```bash
+docker stop things
 docker rm things
 ```
 
@@ -73,3 +82,4 @@ We organize all work as issues grouped under three epics (`Project Setup`, `Core
 - 2020-12-09   |  danielzeeba    | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
 - `2026-12-12` | `danielzeeba`   | ChatGPT       | used for guidance on how to keep our app features after importing the updated storage.py file
 - `2026-12-09` |  `danielzeeba`  | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
+- `2026-12-15` | `SanketRohilla` | Google Gemini | Used for guidance on Dockerfile setup, `.env.example`, required `POSTGRES_PASSWORD` configuration, and PR workflow | Tested `docker compose config --quiet` and the running Compose stack locally and verified `.env` is ignored by Git.
