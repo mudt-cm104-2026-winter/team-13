@@ -3,56 +3,146 @@
 Reading List
 
 ## What this is
-Reading List is an app for our teamm to keep shared list of books we plan on reading together.
-You can add a book with an author, remove one or clear the whole lists and all books are displayed on the app
+
+Reading List is a web application that allows our team to keep a
+shared list of books we plan to read together.
+
+Users can:
+- Add a book with its title and author.
+- View books in alphabetical order.
+- Remove individual books.
+- Clear the entire reading list.
+
+The application is built with Python and FastAPI and uses PostgreSQL
+to store books. Docker Compose runs the application and database
+together.
 
 ## How to run it
 
-### With Docker Compose
+
+### With Docker Compose (recommended)
+
+Make sure Docker Desktop is installed and running.
+
+From the repository's root directory, create a local environment file:
 
 ```bash
 cp .env.example .env
+```
+
+Open `.env` and replace `change-me` with your own database password.
+Use only letters, numbers and hyphens because the password is included
+in the database connection URL.
+
+Do not commit `.env` to GitHub.
+
+Start the application and database:
+
+```bash
 docker compose up -d
 ```
 
-Then open http://localhost:8080.
+Open http://localhost:8080 in your browser.
 
-### With Docker
+Docker Compose starts two services:
 
-With Docker running, start the published Reading List image:
+- `app`: the FastAPI application.
+- `db`: the PostgreSQL database.
 
-```bash
-docker run -d --name things -p 8080:8000 norman705/team-13:v1
-```
+The Stage 2 Docker Hub image name is `norman705/team-13:stage-2`.
 
-Open http://localhost:8080 in your browser. You can add a book by entering its title and author.
-
-When you are finished, stop and remove the container:
+To check whether both services are running:
 
 ```bash
-docker stop things
-docker rm things
+docker compose ps
 ```
 
-To build the image yourself, run this from the repository folder:
+To view the logs:
 
 ```bash
-docker build -t things:dev .
+docker compose logs
 ```
+
+To stop the application and database:
+
+```bash
+docker compose down
+```
+
+Books are stored in PostgreSQL using a named Docker volume called
+`db-data`. This allows books to survive when the containers are
+removed and recreated using `docker compose down` and
+`docker compose up -d`.
+
+Running `docker compose down -v` also removes the volume and
+permanently deletes the stored books.
+
+### Using the Stage 2 Docker Hub image
+
+Once the Stage 2 image has been published, you can download and run
+it using Docker Compose.
+
+Make sure your `.env` file has been configured first.
+
+```bash
+docker compose down
+docker compose pull app
+docker compose up -d --no-build
+```
+
+Open http://localhost:8080 in your browser.
 
 ### Without Docker
-You need Python 3.10 or newer.
+
+You need Python 3.10 or newer and a running PostgreSQL database.
+
+Create a PostgreSQL user and database called `things` and give the
+user permission to create tables in that database.
+
+Create and activate a Python virtual environment:
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate
+```
+
+On Windows PowerShell, use:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Set the database connection URL, replacing `YOUR_PASSWORD` with
+your PostgreSQL password.
+
+On Linux, macOS or Git Bash:
+
+```bash
+export DATABASE_URL="postgresql://things:YOUR_PASSWORD@localhost:5432/things"
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:DATABASE_URL="postgresql://things:YOUR_PASSWORD@localhost:5432/things"
+```
+
+Start the application:
+
+```bash
 uvicorn app.main:app --reload
 ```
 
-Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
+Open http://127.0.0.1:8000 in your browser.
 
-The entries are kept in memory: after a restart the list is empty again.
+Press `Ctrl+C` to stop the application.
 
 ## Team
 
@@ -61,7 +151,7 @@ No real names: this repository is public. -->
 
 | GitHub | Role |
 |---|---|
-|danielzeeba|reviewer|
+|danielzeeba|Docker image preparation, PostgreSQL integration, persistent storage and code review|
 |SanketRohilla|proetct-main/rules|
 |Judecrux|documentation and developer|
 
@@ -79,7 +169,11 @@ We organize all work as issues grouped under three epics (`Project Setup`, `Core
 - `2026-11-12` | `SanketRohilla` | Google Gemini | Used for Git command syntax help and drafting issue/PR descriptions | Checked all commands locally in the terminal and verified diffs and GitHub links before committing.
 - `2026-11-16` | `SanketRohilla` | Google Gemini | Used to check Assessment 1 checklist items and GitHub board setup | Verified every issue, epic, and board column manually on github.com.
 - `2026-12-02` | `SanketRohilla` | Google Gemini | Used to draft the remaining `README.md` sections for Assessment 1 feedback (#24) | Reviewed the `git diff` locally and verified all headings and entries against the assignment checklist.
-- 2020-12-09   |  danielzeeba    | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
-- `2026-12-12` | `danielzeeba`   | ChatGPT       | used for guidance on how to keep our app features after importing the updated storage.py file
-- `2026-12-09` |  `danielzeeba`  | ChatGPT       | used for guidance on issue #28 and the Docker commands. Checked the four exclusions against the homework, built the image, and added a book at http://localhost:8080.
+- `2026-12-09` | `danielzeeba` | ChatGPT | Used for guidance on issue #28, Docker commands and creating `.dockerignore` | Checked the four exclusions against the homework, built the image and added a book at http://localhost:8080.
+
+- `2026-12-12` | `danielzeeba` | ChatGPT | Used for guidance on integrating the provided PostgreSQL storage.py while preserving the existing Reading List features | Checked the changes against the original application code and verified that the functions for adding, sorting, deleting and clearing books were preserved.
+
+- `2026-12-16` | `danielzeeba` | ChatGPT | Used to review the repository against the Assessment 2 requirements and identify outstanding tasks | Compared the feedback with the lecturer's assessment checklist, GitHub issues and merged pull requests.
+
+- `2026-12-16` | `danielzeeba` | ChatGPT | Used to help update the README instructions for Docker Compose, PostgreSQL and persistent storage | Reviewed the suggested instructions against compose.yaml, app/storage.py and the Assessment 2 requirements.
 - `2026-12-15` | `SanketRohilla` | Google Gemini | Used for guidance on Dockerfile setup, `.env.example`, required `POSTGRES_PASSWORD` configuration, and PR workflow | Tested `docker compose config --quiet` and the running Compose stack locally and verified `.env` is ignored by Git.
