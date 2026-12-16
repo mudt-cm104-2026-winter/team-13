@@ -5,7 +5,10 @@ services:
     ports:
       - "8080:8000"
     environment:
-      DATABASE_URL: postgresql://things:${POSTGRES_PASSWORD:?set it in .env, see .env.example}@db:5432/things
+      DATABASE_URL: postgresql://things:${POSTGRES_PASSWORD:?set it in .env, see .env.example}@db:5432/things 
+    depends_on:
+      - db
+    restart: on-failure
 
   db:
     image: postgres:17-alpine
